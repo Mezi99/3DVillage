@@ -1,0 +1,73 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="1_1ix68"]
+[ext_resource type="Texture2D" path="res://textures/T_Noise_Terrain.png" id="2_w3wfe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jnsyd"]
+shader = ExtResource("1_1ix68")
+shader_parameter/zenith_color = null
+shader_parameter/horizon_color = null
+shader_parameter/sun_side_horizon = null
+shader_parameter/ground_color = null
+shader_parameter/sky_energy = null
+shader_parameter/sun_disc_size = null
+shader_parameter/sun_glow_power = null
+shader_parameter/sun_glow_strength = null
+shader_parameter/cloud_noise = ExtResource("2_w3wfe")
+shader_parameter/cloud_coverage = null
+shader_parameter/cloud_softness = null
+shader_parameter/cloud_scale = null
+shader_parameter/cloud_wind = null
+shader_parameter/cloud_lit = null
+shader_parameter/cloud_shade = null
+shader_parameter/mountain_near = null
+shader_parameter/mountain_far = null
+
+[sub_resource type="Sky" id="Sky_2njko"]
+sky_material = SubResource("ShaderMaterial_jnsyd")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_2njko")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.12
+tonemap_agx_contrast = 1.32
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 2.4
+ssao_power = 1.7
+ssao_detail = 0.6
+ssao_light_affect = 0.15
+ssao_ao_channel_affect = 0.4
+ssil_enabled = true
+ssil_radius = 6.0
+ssil_intensity = 1.1
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.55
+sdfgi_min_cell_size = 0.15
+sdfgi_energy = 1.3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.03
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.66, 0.72, 0.8, 1)
+fog_sun_scatter = 0.08
+fog_density = 0.0016
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.1
+fog_height = 0.5
+fog_height_density = 0.025
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.002
+volumetric_fog_albedo = Color(1, 0.95, 0.9, 1)
+volumetric_fog_gi_inject = 0.6
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 90.0
+volumetric_fog_ambient_inject = 0.1
+volumetric_fog_sky_affect = 0.0

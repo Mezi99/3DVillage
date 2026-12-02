@@ -1,0 +1,13 @@
+[gd_resource type="Environment" format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ojho3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_kptb5"]
+sky_material = SubResource("ProceduralSkyMaterial_ojho3")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_kptb5")
+glow_enabled = true
