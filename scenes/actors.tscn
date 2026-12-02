@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ranger.tscn" id="1_aht4g"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_6pv71"]
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="3_rqmxu"]
+[ext_resource type="Script" path="res://scripts/director.gd" id="4_4lfj3"]
+
+[node name="Actors" type="Node3D" unique_id=159943870]
+
+[node name="Ranger" type="CharacterBody3D" parent="." unique_id=1938248673 instance=ExtResource("1_aht4g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+script = ExtResource("2_6pv71")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1037533223]
+script = ExtResource("3_rqmxu")
+target_path = NodePath("../Ranger")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1620186601]
+transform = Transform3D(1, 0, 0, 0, 0.97280616, 0.23162045, 0, -0.23162045, 0.97280616, 0, 2.6, 21.2)
+current = true
+
+[node name="Director" type="Node" parent="." unique_id=854483261]
+script = ExtResource("4_4lfj3")
+player_path = NodePath("../Ranger")
+rig_path = NodePath("../CameraRig")

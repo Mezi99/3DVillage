@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_8k012"]
+[ext_resource type="PackedScene" path="res://assets/characters/Male_Ranger.gltf" id="2_ib0o5"]
+[ext_resource type="PackedScene" path="res://assets/characters/Ranger_Head.gltf" id="3_1sbo7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n1kao"]
+radius = 0.3
+height = 1.8
+
+[node name="Ranger" type="CharacterBody3D" unique_id=1938248673]
+script = ExtResource("1_8k012")
+
+[node name="Capsule" type="CollisionShape3D" parent="." unique_id=1833580759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_n1kao")
+
+[node name="Model" type="Node3D" parent="." unique_id=47419323]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Ranger" type="Node3D" parent="Model" unique_id=81985984 instance=ExtResource("2_ib0o5")]
+
+[node name="Head" type="Node3D" parent="Model" unique_id=2052201791 instance=ExtResource("3_1sbo7")]
+
+[node name="Anim" type="AnimationPlayer" parent="Model" unique_id=693978084]
+root_node = NodePath("../Ranger")

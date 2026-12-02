@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="1_qhdvn"]
+[ext_resource type="Texture2D" path="res://textures/T_Noise_Terrain.png" id="2_l750m"]
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="3_n2ou7"]
+[ext_resource type="Shader" path="res://shaders/post.gdshader" id="4_nxe0j"]
+[ext_resource type="Script" path="res://scripts/look.gd" id="5_7doc4"]
+[ext_resource type="PackedScene" path="res://scenes/actors.tscn" id="6_sn0xv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jnsyd"]
+shader = ExtResource("1_qhdvn")
+shader_parameter/zenith_color = null
+shader_parameter/horizon_color = null
+shader_parameter/sun_side_horizon = null
+shader_parameter/ground_color = null
+shader_parameter/sky_energy = null
+shader_parameter/sun_disc_size = null
+shader_parameter/sun_glow_power = null
+shader_parameter/sun_glow_strength = null
+shader_parameter/cloud_noise = ExtResource("2_l750m")
+shader_parameter/cloud_coverage = null
+shader_parameter/cloud_softness = null
+shader_parameter/cloud_scale = null
+shader_parameter/cloud_wind = null
+shader_parameter/cloud_lit = null
+shader_parameter/cloud_shade = null
+shader_parameter/mountain_near = null
+shader_parameter/mountain_far = null
+
+[sub_resource type="Sky" id="Sky_2njko"]
+sky_material = SubResource("ShaderMaterial_jnsyd")
+
+[sub_resource type="Environment" id="Environment_wot53"]
+background_mode = 2
+sky = SubResource("Sky_2njko")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.12
+tonemap_agx_contrast = 1.32
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 2.4
+ssao_power = 1.7
+ssao_detail = 0.6
+ssao_light_affect = 0.15
+ssao_ao_channel_affect = 0.4
+ssil_enabled = true
+ssil_radius = 6.0
+ssil_intensity = 1.1
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.55
+sdfgi_min_cell_size = 0.15
+sdfgi_energy = 1.3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.03
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.66, 0.72, 0.8, 1)
+fog_sun_scatter = 0.08
+fog_density = 0.0016
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.1
+fog_height = 0.5
+fog_height_density = 0.025
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.002
+volumetric_fog_albedo = Color(1, 0.95, 0.9, 1)
+volumetric_fog_gi_inject = 0.6
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 90.0
+volumetric_fog_ambient_inject = 0.1
+volumetric_fog_sky_affect = 0.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ro0bl"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 34.0
+dof_blur_far_transition = 26.0
+dof_blur_amount = 0.06
+
+[sub_resource type="Gradient" id="Gradient_7yih5"]
+offsets = PackedFloat32Array(0, 1, 0.2, 0.8)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_22tex"]
+gradient = SubResource("Gradient_7yih5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bkw23"]
+emission_shape = 3
+emission_box_extents = Vector3(5, 1.3, 14)
+direction = Vector3(0.3, 1, 0.1)
+spread = 180.0
+initial_velocity_min = 0.02
+initial_velocity_max = 0.08
+gravity = Vector3(0.02, -0.004, 0.01)
+scale_min = 0.5
+scale_max = 1.3
+color_ramp = SubResource("GradientTexture1D_22tex")
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ai0h"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.86, 0.62, 0.3)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_qeak8"]
+material = SubResource("StandardMaterial3D_3ai0h")
+size = Vector2(0.014, 0.014)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pg6d8"]
+shader = ExtResource("4_nxe0j")
+shader_parameter/grade_amount = 1.0
+shader_parameter/finish_amount = 1.0
+shader_parameter/shadow_tint = null
+shader_parameter/highlight_tint = null
+shader_parameter/tint_strength = null
+shader_parameter/contrast = null
+shader_parameter/saturation = null
+shader_parameter/vignette = null
+shader_parameter/grain = null
+
+[sub_resource type="FogMaterial" id="FogMaterial_qm0km"]
+density = 0.007
+albedo = Color(0.95, 0.93, 0.9, 1)
+height_falloff = 0.8
+edge_fade = 0.25
+
+[node name="Finished" type="Node3D" unique_id=373547637]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1758252015]
+transform = Transform3D(-0.18711211, 0.51040787, -0.8393288, 0, 0.85441905, 0.5195845, 0.98233855, 0.09722055, -0.15987216, 0, 0, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 2.6
+light_angular_distance = 1.1
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.9
+shadow_blur = 1.3
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.16
+directional_shadow_split_3 = 0.42
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.9
+directional_shadow_max_distance = 60.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1514066573]
+environment = SubResource("Environment_wot53")
+camera_attributes = SubResource("CameraAttributesPractical_ro0bl")
+
+[node name="World" type="Node3D" parent="." unique_id=1489108795 instance=ExtResource("3_n2ou7")]
+
+[node name="PracticalLights" type="Node3D" parent="." unique_id=448579714]
+
+[node name="Lantern0" type="OmniLight3D" parent="PracticalLights" unique_id=1543882482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2800002, 3.1, 2.0499997)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+omni_range = 6.0
+omni_attenuation = 1.4
+
+[node name="Lantern1" type="OmniLight3D" parent="PracticalLights" unique_id=1825333111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2800002, 3.1, -0.050000116)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+omni_range = 6.0
+omni_attenuation = 1.4
+
+[node name="Lantern2" type="OmniLight3D" parent="PracticalLights" unique_id=536155943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 3.1, -16.279999)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+omni_range = 6.0
+omni_attenuation = 1.4
+
+[node name="Lantern3" type="OmniLight3D" parent="PracticalLights" unique_id=1521477128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 3.1, -16.279999)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+omni_range = 6.0
+omni_attenuation = 1.4
+
+[node name="Lantern4" type="OmniLight3D" parent="PracticalLights" unique_id=1869870350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.48, 3.1, 3.9499998)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+omni_range = 6.0
+omni_attenuation = 1.4
+
+[node name="Lantern5" type="OmniLight3D" parent="PracticalLights" unique_id=1478158810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.48, 3.1, 6.0499997)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.6
+shadow_enabled = true
+omni_range = 6.0
+omni_attenuation = 1.4
+
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=1734874474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+amount = 160
+lifetime = 14.0
+preprocess = 14.0
+use_fixed_seed = true
+seed = 4242
+visibility_aabb = AABB(-9, -3, -17, 18, 7, 34)
+process_material = SubResource("ParticleProcessMaterial_bkw23")
+draw_pass_1 = SubResource("QuadMesh_qeak8")
+
+[node name="PostFX" type="CanvasLayer" parent="." unique_id=378341083]
+
+[node name="Vignette" type="ColorRect" parent="PostFX" unique_id=1459094156]
+material = SubResource("ShaderMaterial_pg6d8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="GroundMist" type="FogVolume" parent="." unique_id=1947664276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)
+size = Vector3(110, 6, 120)
+material = SubResource("FogMaterial_qm0km")
+
+[node name="Look" type="Node" parent="." unique_id=851136737]
+script = ExtResource("5_7doc4")
+sun_path = NodePath("../Sun")
+env_path = NodePath("../WorldEnvironment")
+world_path = NodePath("../World")
+lights_path = NodePath("../PracticalLights")
+dust_path = NodePath("../Dust")
+post_path = NodePath("../PostFX")
+mist_path = NodePath("../GroundMist")
+rig_path = NodePath("../Actors/CameraRig")
+player_path = NodePath("../Actors/Ranger")
+
+[node name="Actors" type="Node3D" parent="." unique_id=159943870 instance=ExtResource("6_sn0xv")]
